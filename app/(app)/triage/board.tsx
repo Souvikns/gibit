@@ -1,7 +1,7 @@
 "use client";
 
 import { DndContext, MouseSensor, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { COLUMN_LABELS, deriveRepoOptions, filterBoard, groupByColumn, isUnseen, type BoardFilters } from "@/lib/board";
 import { COLUMNS, type BoardColumn, type ItemKind, type Priority } from "@/lib/model";
@@ -82,7 +82,6 @@ export function Board({
   owner: string;
   lastSyncStatus: string | null;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const openRef = searchParams.get("item");
@@ -125,18 +124,19 @@ export function Board({
       if (Date.now() - lastDragEnd.current < 250) return; // ignore the click that ends a drag
       const params = new URLSearchParams(searchParams.toString());
       params.set("item", ref);
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      // Shallow URL update: router.replace would re-render the whole force-dynamic page on the server first.
+      window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
       setItems((prev) => prev.map((i) => (i.ref === ref ? { ...i, seenAt: new Date().toISOString() } : i)));
     },
-    [pathname, router, searchParams],
+    [pathname, searchParams],
   );
 
   const close = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("item");
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [pathname, router, searchParams]);
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
+  }, [pathname, searchParams]);
 
   function onDragEnd(event: DragEndEvent) {
     lastDragEnd.current = Date.now();

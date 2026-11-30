@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { ActionBadge, EffortImpact } from "@/components/assessment-badges";
 import { NEXT_ACTION_LABELS, QUADRANT_LABELS, QUADRANTS, rankFocus, type Quadrant, type RankedItem } from "@/lib/focus";
@@ -100,7 +100,6 @@ export function Focus({
   now: number;
   lastSyncStatus: string | null;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const openRef = searchParams.get("item");
@@ -131,17 +130,18 @@ export function Focus({
     (ref: string) => {
       const params = new URLSearchParams(searchParams.toString());
       params.set("item", ref);
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      // Shallow URL update: router.replace would re-render the whole force-dynamic page on the server first.
+      window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
     },
-    [pathname, router, searchParams],
+    [pathname, searchParams],
   );
 
   const close = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("item");
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [pathname, router, searchParams]);
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
+  }, [pathname, searchParams]);
 
   const updateItem = useCallback((next: ItemSummary) => {
     setItems((prev) => prev.map((i) => (i.ref === next.ref ? next : i)));

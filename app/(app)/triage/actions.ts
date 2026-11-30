@@ -25,8 +25,8 @@ export async function moveItemAction(
 export async function openItemAction(ref: string): Promise<{ item: ItemDetail } | { error: string }> {
   await requireSession();
   try {
-    await markSeen(ref);
-    return { item: await getItem(ref) };
+    const [, item] = await Promise.all([markSeen(ref), getItem(ref)]);
+    return { item };
   } catch (error) {
     return { error: message(error) };
   }
