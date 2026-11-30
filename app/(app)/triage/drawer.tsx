@@ -36,7 +36,7 @@ const REVIEW_LABEL: Record<string, string> = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-hairline px-5 py-4">
-      <h3 className="mb-3 text-caption font-medium uppercase tracking-wide text-stone">{title}</h3>
+      <h3 className="mb-3 text-caption font-medium uppercase tracking-wide text-steel">{title}</h3>
       {children}
     </section>
   );
@@ -147,7 +147,7 @@ export function Drawer({
       >
         <header className="sticky top-0 z-10 flex items-start gap-3 border-b border-hairline bg-canvas px-5 py-4">
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 text-caption text-stone">
+            <p className="flex items-center gap-1.5 text-caption text-steel">
               {item ? <KindIcon item={item} /> : null}
               <span className="truncate font-mono">{itemRef}</span>
             </p>
@@ -186,7 +186,7 @@ export function Drawer({
         {item ? (
           <>
             <section className="px-5 pt-4">
-              <h3 className="mb-3 text-caption font-medium uppercase tracking-wide text-stone">Assessment</h3>
+              <h3 className="mb-3 text-caption font-medium uppercase tracking-wide text-steel">Assessment</h3>
               {item.assessment ? (
                 <div className="flex flex-col gap-2 rounded-md bg-surface p-3">
                   <p className="flex flex-wrap items-center gap-2">
@@ -201,7 +201,7 @@ export function Drawer({
                       <span className="mt-1 block rounded-sm bg-canvas px-2 py-1.5">Ask: {item.assessment.blockedBy.ask}</span>
                     </p>
                   ) : null}
-                  <p className="text-micro text-stone">
+                  <p className="text-micro text-steel">
                     {item.assessment.assessedBy === "claude" ? "Claude" : "You"} · {relativeTime(item.assessment.assessedAt)} ·
                     confidence {item.assessment.confidence}
                     {item.needsAssessment ? " · changed since assessed" : ""}
@@ -295,7 +295,7 @@ export function Drawer({
                   <option value="p3">P3 — low</option>
                 </select>
               </label>
-              <p className="col-span-2 text-caption text-stone">
+              <p className="col-span-2 text-caption text-steel">
                 {item.author} opened {relativeTime(item.createdAt)} · updated {relativeTime(item.updatedAt)}
                 {item.labels.length ? ` · ${item.labels.join(", ")}` : ""}
                 {item.lastReason && item.lastReason !== "sync" && item.lastReason !== "moved on board"
@@ -343,7 +343,7 @@ export function Drawer({
                     {" · "}
                     {relativeTime(item.createdAt)}
                   </p>
-                  {item.body.trim() ? <Markdown>{item.body}</Markdown> : <p className="text-body-sm text-stone">No description.</p>}
+                  {item.body.trim() ? <Markdown>{item.body}</Markdown> : <p className="text-body-sm text-steel">No description.</p>}
                 </li>
                 {item.thread.map((c, i) => (
                   <li key={i} className="border-t border-hairline-soft pt-4">

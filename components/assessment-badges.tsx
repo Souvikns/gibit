@@ -9,13 +9,13 @@ const ACTION_CLASS: Record<NextAction, string> = {
   reply: "bg-card-tint-lavender text-ink",
   decide: "bg-card-tint-yellow text-ink",
   close: "bg-card-tint-gray text-charcoal",
-  wait: "bg-surface text-stone",
+  wait: "bg-surface text-steel",
 };
 
 const IMPACT_CLASS: Record<Impact, string> = {
   high: "text-semantic-error",
   med: "text-charcoal",
-  low: "text-stone",
+  low: "text-steel",
 };
 
 export function ActionBadge({ action }: { action: NextAction }) {
@@ -29,7 +29,7 @@ export function ActionBadge({ action }: { action: NextAction }) {
 /** "XS · high impact" */
 export function EffortImpact({ assessment }: { assessment: Pick<Assessment, "effort" | "impact"> }) {
   return (
-    <span className="whitespace-nowrap text-micro text-stone">
+    <span className="whitespace-nowrap text-micro text-steel">
       {EFFORT_LABELS[assessment.effort]} · <span className={IMPACT_CLASS[assessment.impact]}>{IMPACT_LABELS[assessment.impact]}</span>
     </span>
   );

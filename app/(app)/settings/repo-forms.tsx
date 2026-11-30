@@ -96,9 +96,9 @@ export function AddFromOwnerForm() {
                 <label htmlFor={`owner-repo-${repo.name}`} className="flex-1 font-mono text-body-sm text-ink">
                   {repo.name}
                 </label>
-                {repo.added && <span className="text-micro text-stone">added</span>}
-                {repo.archived && <span className="text-micro text-stone">archived</span>}
-                {repo.private && <span className="text-micro text-stone">private</span>}
+                {repo.added && <span className="text-micro text-steel">added</span>}
+                {repo.archived && <span className="text-micro text-steel">archived</span>}
+                {repo.private && <span className="text-micro text-steel">private</span>}
               </li>
             ))}
           </ul>

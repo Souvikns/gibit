@@ -47,12 +47,12 @@ function Column({
     >
       <header className="flex items-center gap-2 px-3 pb-2 pt-3">
         <h2 className="text-body-sm font-medium text-ink">{COLUMN_LABELS[column]}</h2>
-        <span className="text-caption text-stone">{items.length}</span>
+        <span className="text-caption text-steel">{items.length}</span>
         {unseen > 0 ? <span className="ml-auto text-micro text-primary">{unseen} new</span> : null}
       </header>
       <div className="flex flex-col gap-2 px-2 pb-2">
         {items.length === 0 ? (
-          <p className="rounded-md border border-dashed border-hairline px-3 py-6 text-center text-caption text-stone">
+          <p className="rounded-md border border-dashed border-hairline px-3 py-6 text-center text-caption text-steel">
             Nothing here
           </p>
         ) : null}
@@ -150,7 +150,7 @@ export function Board({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-heading-4 text-ink">Triage</h1>
-          <p className="text-caption text-stone">
+          <p className="text-caption text-steel">
             {total} items{lastSyncStatus === "partial" ? " · last sync didn't finish" : ""}
           </p>
         </div>
@@ -218,7 +218,7 @@ export function Board({
                 : "min-h-9 shrink-0 whitespace-nowrap rounded-full bg-surface px-3 text-caption text-slate"
             }
           >
-            {COLUMN_LABELS[c]} <span className={c === activeColumn ? "text-on-dark-muted" : "text-stone"}>{grouped[c].length}</span>
+            {COLUMN_LABELS[c]} <span className={c === activeColumn ? "text-on-dark-muted" : "text-steel"}>{grouped[c].length}</span>
           </button>
         ))}
       </div>

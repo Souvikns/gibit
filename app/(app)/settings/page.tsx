@@ -41,10 +41,10 @@ export default async function SettingsPage() {
                 <span className="font-mono text-body-sm text-ink">
                   {repo.owner}/{repo.name}
                 </span>
-                <span className="text-caption text-stone">
+                <span className="text-caption text-steel">
                   {repo.lastSyncedAt ? `synced ${relativeTime(repo.lastSyncedAt.toISOString())}` : "never synced"}
                 </span>
-                {!repo.enabled && <span className="text-caption text-stone">disabled</span>}
+                {!repo.enabled && <span className="text-caption text-steel">disabled</span>}
                 {repo.lastError && <span className="w-full text-caption text-semantic-error">{repo.lastError}</span>}
                 <div className="ml-auto flex gap-3">
                   <form action={toggleRepoAction.bind(null, repo.id, !repo.enabled)}>

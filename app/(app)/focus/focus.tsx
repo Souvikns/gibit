@@ -50,18 +50,28 @@ function Row({ entry, rank, onOpen }: { entry: RankedItem; rank: number; onOpen:
         onClick={() => onOpen(item.ref)}
         className="flex w-full gap-3 rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4"
       >
-        <span aria-hidden className="w-5 shrink-0 pt-0.5 text-right font-mono text-caption text-stone">
+        <span aria-hidden className="w-5 shrink-0 pt-1 text-right font-mono text-caption text-steel">
           {rank}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <ActionBadge action={assessment.nextAction} />
-            <span className="flex min-w-0 items-center gap-1 text-caption text-stone">
+          <span className="flex items-start gap-2">
+            <span className="min-w-0 flex-1 text-body-md font-medium text-ink">{assessment.summary}</span>
+            <span className="shrink-0 pt-0.5">
+              <ActionBadge action={assessment.nextAction} />
+            </span>
+          </span>
+          {assessment.whyNow ? <span className="mt-1 block text-body-sm text-slate">{assessment.whyNow}</span> : null}
+          <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-steel">
+            <span className="flex min-w-0 items-center gap-1">
               <KindIcon item={item} />
-              <span className="truncate font-mono">
+              <span className="font-mono">
                 {item.repo}#{item.number}
               </span>
             </span>
+            <span aria-hidden>·</span>
+            <span className="min-w-0 max-w-full truncate">{item.title}</span>
+          </span>
+          <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             <EffortImpact assessment={assessment} />
             {item.hasDraft ? <span className="rounded-xs bg-card-tint-mint px-1.5 py-0.5 text-micro text-ink">draft ready</span> : null}
             {assessment.confidence === "low" ? (
@@ -71,16 +81,13 @@ function Row({ entry, rank, onOpen }: { entry: RankedItem; rank: number; onOpen:
               <span className="rounded-xs bg-card-tint-rose px-1.5 py-0.5 text-micro text-ink">changed since assessed</span>
             ) : null}
           </span>
-          <span className="mt-1.5 block text-body-sm font-medium text-ink">{assessment.summary}</span>
-          <span className="mt-0.5 block truncate text-caption text-stone">{item.title}</span>
-          {assessment.whyNow ? <span className="mt-1.5 block text-caption text-slate">↳ {assessment.whyNow}</span> : null}
         </span>
       </button>
       {assessment.blockedBy ? (
         <div className="flex items-start gap-3 border-t border-hairline px-3 py-2 sm:px-4">
           <p className="min-w-0 flex-1 text-caption text-charcoal">
             <span className="font-medium text-ink">Ask @{assessment.blockedBy.login}:</span> {assessment.blockedBy.ask}
-            <span className="block text-micro text-stone">{assessment.blockedBy.reason}</span>
+            <span className="block text-micro text-steel">{assessment.blockedBy.reason}</span>
           </p>
           <CopyAsk text={assessment.blockedBy.ask} />
         </div>
@@ -152,7 +159,7 @@ export function Focus({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-heading-4 text-ink">Focus</h1>
-          <p className="text-caption text-stone">
+          <p className="text-caption text-steel">
             {ranked.length - waiting.length} to act on · {waiting.length} waiting
             {lastSyncStatus === "partial" ? " · last sync didn't finish" : ""}
           </p>
@@ -188,7 +195,7 @@ export function Focus({
                 <span className="text-body-sm font-medium text-ink">{QUADRANT_LABELS[q]}</span>
                 <span className="text-heading-5 text-ink">{quadrantCounts[q]}</span>
               </span>
-              <span className="text-micro text-stone">{QUADRANT_HINT[q]}</span>
+              <span className="text-micro text-steel">{QUADRANT_HINT[q]}</span>
             </button>
           );
         })}
@@ -212,7 +219,7 @@ export function Focus({
       </div>
 
       <section aria-label="Do next" className="flex flex-col gap-2">
-        <h2 className="text-caption font-medium uppercase tracking-wide text-stone">Do next</h2>
+        <h2 className="text-caption font-medium uppercase tracking-wide text-steel">Do next</h2>
         {visible.length === 0 ? (
           <p className="rounded-md border border-dashed border-hairline px-4 py-8 text-center text-body-sm text-slate">
             {ranked.length === 0
@@ -234,7 +241,7 @@ export function Focus({
             type="button"
             aria-expanded={showWaiting}
             onClick={() => setShowWaiting((v) => !v)}
-            className="min-h-9 self-start rounded-md text-caption font-medium uppercase tracking-wide text-stone hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="min-h-9 self-start rounded-md text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
           >
             {showWaiting ? "Hide" : "Show"} waiting ({waiting.length})
           </button>
@@ -250,7 +257,7 @@ export function Focus({
 
       {unassessed.length > 0 ? (
         <details className="rounded-lg border border-hairline">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 text-caption font-medium uppercase tracking-wide text-stone hover:text-ink focus-visible:outline-2 focus-visible:outline-primary">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-primary">
             Not assessed ({unassessed.length})
           </summary>
           <ul className="divide-y divide-hairline border-t border-hairline">
@@ -262,11 +269,11 @@ export function Focus({
                   className="flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <KindIcon item={item} />
-                  <span className="shrink-0 font-mono text-caption text-stone">
+                  <span className="shrink-0 font-mono text-caption text-steel">
                     {item.repo}#{item.number}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-body-sm text-ink">{item.title}</span>
-                  <span className="shrink-0 text-micro text-stone">{relativeTime(item.updatedAt)}</span>
+                  <span className="shrink-0 text-micro text-steel">{relativeTime(item.updatedAt)}</span>
                 </button>
               </li>
             ))}

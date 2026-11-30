@@ -10,7 +10,7 @@ export default async function ReportsPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
         <h1 className="text-heading-4 text-ink">Reports</h1>
-        <p className="text-caption text-stone">Actionable summaries Claude writes after each triage run.</p>
+        <p className="text-caption text-steel">Actionable summaries Claude writes after each triage run.</p>
       </div>
       {reports.length === 0 ? (
         <div className="rounded-lg border border-dashed border-hairline px-6 py-10 text-center">
@@ -29,7 +29,7 @@ export default async function ReportsPage() {
           >
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 focus-visible:outline-2 focus-visible:outline-primary">
               <span className="text-body-md font-medium text-ink">{report.title}</span>
-              <time dateTime={report.createdAt} className="shrink-0 text-caption text-stone">
+              <time dateTime={report.createdAt} className="shrink-0 text-caption text-steel">
                 {relativeTime(report.createdAt)}
               </time>
             </summary>

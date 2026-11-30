@@ -24,7 +24,7 @@ export function KindIcon({ item }: { item: Pick<ItemSummary, "kind" | "state"> }
     if (item.state === "merged") return <MergedIcon className="shrink-0 text-brand-purple" aria-label="Merged pull request" />;
     return (
       <PullRequestIcon
-        className={item.state === "open" ? "shrink-0 text-semantic-success" : "shrink-0 text-stone"}
+        className={item.state === "open" ? "shrink-0 text-semantic-success" : "shrink-0 text-steel"}
         aria-label={item.state === "open" ? "Open pull request" : "Closed pull request"}
       />
     );
@@ -67,7 +67,7 @@ export function Card({
         onClick={() => onOpen(item.ref)}
         className="block w-full rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span className="flex items-center gap-1.5 text-caption text-stone">
+        <span className="flex items-center gap-1.5 text-caption text-steel">
           <KindIcon item={item} />
           <span className="truncate font-mono">
             {item.repo}#{item.number}
@@ -80,16 +80,16 @@ export function Card({
           ) : null}
         </span>
         <span className="mt-1.5 line-clamp-3 block text-body-sm font-medium text-ink">{item.title}</span>
-        {item.assessment ? (
-          <span className="mt-2 flex flex-wrap items-center gap-1.5">
-            <ActionBadge action={item.assessment.nextAction} />
-            <EffortImpact assessment={item.assessment} />
-          </span>
-        ) : null}
-        {item.priority || reviewRequested || item.unansweredOwnerMention || item.hasDraft || item.isDraft ? (
+        {item.assessment || item.priority || reviewRequested || item.unansweredOwnerMention || item.hasDraft || item.isDraft ? (
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
             {item.priority ? (
-              <span className={`${badge} ${PRIORITY_CLASS[item.priority]}`}>{item.priority.toUpperCase()}</span>
+              <span className={`${badge} font-medium ${PRIORITY_CLASS[item.priority]}`}>{item.priority.toUpperCase()}</span>
+            ) : null}
+            {item.assessment ? (
+              <>
+                <ActionBadge action={item.assessment.nextAction} />
+                <EffortImpact assessment={item.assessment} />
+              </>
             ) : null}
             {reviewRequested ? <span className={`${badge} bg-card-tint-sky text-ink`}>review requested</span> : null}
             {item.unansweredOwnerMention ? <span className={`${badge} bg-card-tint-rose text-ink`}>@you</span> : null}
@@ -102,7 +102,7 @@ export function Card({
             {item.lastReason}
           </span>
         ) : null}
-        <span className="mt-2 block truncate text-micro text-stone">
+        <span className="mt-2 block truncate text-micro text-steel">
           {item.author} · updated {relativeTime(item.updatedAt)}
         </span>
       </button>

@@ -37,7 +37,7 @@ const components: Components = {
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="min-w-0 break-words text-body-sm text-charcoal">
+    <div className="min-w-0 break-words text-body-md text-charcoal">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {children}
       </ReactMarkdown>
