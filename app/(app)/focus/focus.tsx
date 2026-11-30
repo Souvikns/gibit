@@ -19,7 +19,7 @@ const QUADRANT_HINT: Record<Quadrant, string> = {
   ignore: "low impact · high effort",
 };
 
-const chip = "min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-caption focus-visible:outline-2 focus-visible:outline-primary";
+const chip = "min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 text-caption focus-visible:outline-2 focus-visible:outline-link-blue";
 const chipOn = `${chip} bg-ink font-medium text-on-dark`;
 const chipOff = `${chip} bg-surface text-slate hover:text-ink`;
 
@@ -34,7 +34,7 @@ function CopyAsk({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="min-h-7 shrink-0 rounded-sm border border-hairline px-2 text-micro text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+      className="min-h-7 shrink-0 rounded-sm border border-hairline px-2 text-micro text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
     >
       {copied ? "Copied" : "Copy ask"}
     </button>
@@ -48,7 +48,7 @@ function Row({ entry, rank, onOpen }: { entry: RankedItem; rank: number; onOpen:
       <button
         type="button"
         onClick={() => onOpen(item.ref)}
-        className="flex w-full gap-3 rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4"
+        className="flex w-full gap-3 rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue sm:p-4"
       >
         <span aria-hidden className="w-5 shrink-0 pt-1 text-right font-mono text-caption text-steel">
           {rank}
@@ -187,8 +187,8 @@ export function Focus({
               onClick={() => setQuadrantFilter(active ? null : q)}
               className={
                 active
-                  ? "flex min-h-16 flex-col items-start justify-center rounded-lg border-2 border-primary bg-card-tint-lavender px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  : "flex min-h-16 flex-col items-start justify-center rounded-lg border-2 border-transparent bg-surface px-3 py-2 text-left hover:border-hairline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  ? "flex min-h-16 flex-col items-start justify-center rounded-lg border-2 border-link-blue bg-card-tint-sky px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue"
+                  : "flex min-h-16 flex-col items-start justify-center rounded-lg border-2 border-transparent bg-surface px-3 py-2 text-left hover:border-hairline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue"
               }
             >
               <span className="flex w-full items-baseline justify-between gap-2">
@@ -241,7 +241,7 @@ export function Focus({
             type="button"
             aria-expanded={showWaiting}
             onClick={() => setShowWaiting((v) => !v)}
-            className="min-h-9 self-start rounded-md text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="min-h-9 self-start rounded-md text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
           >
             {showWaiting ? "Hide" : "Show"} waiting ({waiting.length})
           </button>
@@ -257,7 +257,7 @@ export function Focus({
 
       {unassessed.length > 0 ? (
         <details className="rounded-lg border border-hairline">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-primary">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 text-caption font-medium uppercase tracking-wide text-steel hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue">
             Not assessed ({unassessed.length})
           </summary>
           <ul className="divide-y divide-hairline border-t border-hairline">
@@ -266,7 +266,7 @@ export function Focus({
                 <button
                   type="button"
                   onClick={() => open(item.ref)}
-                  className="flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary"
+                  className="flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-surface focus-visible:outline-2 focus-visible:outline-link-blue"
                 >
                   <KindIcon item={item} />
                   <span className="shrink-0 font-mono text-caption text-steel">

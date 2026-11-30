@@ -18,7 +18,7 @@ export function LoginForm({ next }: { next: string }) {
         required
         autoFocus
         autoComplete="current-password"
-        className="rounded-md border border-hairline bg-canvas px-3 py-2.5 text-body-md text-ink outline-none focus:border-primary"
+        className="rounded-md border border-hairline bg-canvas px-3 py-2.5 text-body-md text-ink outline-none focus:border-link-blue"
       />
       {state.error && <p className="text-body-sm text-semantic-error">{state.error}</p>}
       <button

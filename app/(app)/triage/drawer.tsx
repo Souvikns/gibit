@@ -24,7 +24,7 @@ import { markDraftCopiedAction, moveItemAction, openItemAction, overrideAssessme
 import { KindIcon } from "./card";
 
 const selectClass =
-  "min-h-9 w-full rounded-md border border-hairline bg-canvas px-2 text-body-sm text-ink focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60";
+  "min-h-9 w-full rounded-md border border-hairline bg-canvas px-2 text-body-sm text-ink focus-visible:outline-2 focus-visible:outline-link-blue disabled:opacity-60";
 
 const REVIEW_LABEL: Record<string, string> = {
   APPROVED: "approved",
@@ -161,7 +161,7 @@ export function Drawer({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open on GitHub"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
             >
               <ExternalLinkIcon />
             </a>
@@ -171,7 +171,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
           >
             <CloseIcon />
           </button>
@@ -312,7 +312,7 @@ export function Drawer({
                 <button
                   type="button"
                   onClick={copyAndOpen}
-                  className="mt-3 min-h-9 rounded-md bg-primary px-4 text-body-sm font-medium text-on-primary transition-colors duration-150 hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="mt-3 min-h-9 rounded-md bg-primary px-4 text-body-sm font-medium text-on-primary transition-colors duration-150 hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue"
                 >
                   {copied ? "Copied — paste it on GitHub" : "Copy & open on GitHub"}
                 </button>

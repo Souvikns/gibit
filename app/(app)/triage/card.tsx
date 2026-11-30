@@ -58,14 +58,14 @@ export function Card({
       {...listeners}
       className={
         isDragging
-          ? "rounded-md border border-primary bg-canvas opacity-50"
+          ? "rounded-md border border-link-blue bg-canvas opacity-50"
           : "rounded-md border border-hairline bg-canvas transition-colors duration-150 hover:border-hairline-strong md:cursor-grab"
       }
     >
       <button
         type="button"
         onClick={() => onOpen(item.ref)}
-        className="block w-full rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="block w-full rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue"
       >
         <span className="flex items-center gap-1.5 text-caption text-steel">
           <KindIcon item={item} />
@@ -73,8 +73,8 @@ export function Card({
             {item.repo}#{item.number}
           </span>
           {unseen ? (
-            <span className="ml-auto flex shrink-0 items-center gap-1 text-micro text-primary">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+            <span className="ml-auto flex shrink-0 items-center gap-1 text-micro text-link-blue">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-link-blue" />
               new
             </span>
           ) : null}
@@ -112,7 +112,7 @@ export function Card({
           <select
             value={item.column}
             onChange={(e) => onMove(item.ref, e.target.value as BoardColumn)}
-            className="min-h-8 flex-1 rounded-sm border border-hairline bg-canvas px-2 text-caption text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="min-h-8 flex-1 rounded-sm border border-hairline bg-canvas px-2 text-caption text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
           >
             {COLUMNS.map((c) => (
               <option key={c} value={c}>

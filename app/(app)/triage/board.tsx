@@ -14,7 +14,7 @@ import { SyncButton } from "./sync-button";
 const PAGE = 30;
 
 const selectClass =
-  "min-h-9 rounded-md border border-hairline bg-canvas px-2 text-body-sm text-ink focus-visible:outline-2 focus-visible:outline-primary";
+  "min-h-9 rounded-md border border-hairline bg-canvas px-2 text-body-sm text-ink focus-visible:outline-2 focus-visible:outline-link-blue";
 
 function Column({
   column,
@@ -42,13 +42,13 @@ function Column({
       className={[
         active ? "flex" : "hidden md:flex",
         "w-full shrink-0 flex-col rounded-lg md:w-72",
-        isOver ? "bg-card-tint-lavender" : "bg-surface",
+        isOver ? "bg-card-tint-sky" : "bg-surface",
       ].join(" ")}
     >
       <header className="flex items-center gap-2 px-3 pb-2 pt-3">
         <h2 className="text-body-sm font-medium text-ink">{COLUMN_LABELS[column]}</h2>
         <span className="text-caption text-steel">{items.length}</span>
-        {unseen > 0 ? <span className="ml-auto text-micro text-primary">{unseen} new</span> : null}
+        {unseen > 0 ? <span className="ml-auto text-micro text-link-blue">{unseen} new</span> : null}
       </header>
       <div className="flex flex-col gap-2 px-2 pb-2">
         {items.length === 0 ? (
@@ -63,7 +63,7 @@ function Column({
           <button
             type="button"
             onClick={() => setShown((n) => n + PAGE)}
-            className="min-h-9 rounded-md text-body-sm text-slate hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="min-h-9 rounded-md text-body-sm text-slate hover:bg-canvas hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
           >
             Show {Math.min(PAGE, items.length - shown)} more
           </button>

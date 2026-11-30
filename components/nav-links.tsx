@@ -23,8 +23,8 @@ export function NavLinks() {
             aria-current={active ? "page" : undefined}
             className={
               active
-                ? "flex min-h-9 items-center rounded-md bg-surface px-3 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-primary"
-                : "flex min-h-9 items-center rounded-md px-3 text-body-sm text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+                ? "flex min-h-9 items-center rounded-md bg-surface px-3 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
+                : "flex min-h-9 items-center rounded-md px-3 text-body-sm text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
             }
           >
             {link.label}

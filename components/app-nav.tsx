@@ -17,7 +17,7 @@ export function AppNav() {
         <form action={logout} className="shrink-0">
           <button
             type="submit"
-            className="min-h-9 rounded-md px-3 text-body-sm text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
+            className="min-h-9 rounded-md px-3 text-body-sm text-slate hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-link-blue"
           >
             Log out
           </button>

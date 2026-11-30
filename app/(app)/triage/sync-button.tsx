@@ -38,7 +38,7 @@ export function SyncButton() {
         type="button"
         onClick={run}
         disabled={pending}
-        className="min-h-9 shrink-0 rounded-md bg-primary px-4 text-body-sm font-medium text-on-primary transition-colors duration-150 hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+        className="min-h-9 shrink-0 rounded-md bg-primary px-4 text-body-sm font-medium text-on-primary transition-colors duration-150 hover:bg-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-blue disabled:opacity-60"
       >
         {pending ? "Syncing…" : "Sync"}
       </button>
